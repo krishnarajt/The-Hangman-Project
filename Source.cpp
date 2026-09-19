@@ -26,7 +26,6 @@ class General
 public:
 	sf::Sprite Mini_Border;
 	sf::Texture Background_Texture, Video_Texture, People_Texture, Border_Texture, Mini_Border_Texture;
-	;
 	sf::Sprite Back_Image, Video_Image, People_Image, Border, Soul_Stone_Video_Image, Loki_Video_Image;
 	sf::Text Game_Name, Score_Disp_Text, Answer_Text, Life_Text, Life_Text_Val, Play_Game, How_To, About, Records, Quit, Store, ch1, ch2, ch3, ch4, ch5, ch6, Back_To_Menu, Present_Word, Time_Passed, Time_Val, Enter_Player_Name, Player_Name, Underline, Dialog, Topic_Select_Text;
 	sf::Font font, fonthead, fontheadgame;
