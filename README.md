@@ -4,6 +4,8 @@
 
 HangMan is a Windows desktop word guessing game written in C++ and SFML 2.6.2. It includes themed image sequences, several word topics, player scores, unlockable themes, and keyboard driven menus.
 
+A browser recreation is available in [`public/`](public/) and is configured for Vercel deployment. See [WEBAPP.md](WEBAPP.md) for details.
+
 ## Screenshots
 
 | Gameplay | Theme selection |
