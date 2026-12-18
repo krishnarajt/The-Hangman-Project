@@ -57,7 +57,7 @@
     $('#player-greeting').textContent = profile.name.toUpperCase(); $('#score-value').textContent = profile.score;
   }
   function action(name) {
-    if (name === 'player') { $('#player-name').value = profile.name; setView('player'); $('#player-name').focus(); }
+    if (name === 'player') { $('#player-name').value = profile.name; setView('player'); }
     if (name === 'menu') showMenu();
     if (name === 'topics') setView('topics');
     if (name === 'themes') setView('themes');
@@ -174,5 +174,5 @@
     if (view === 'topics') { const topic = topics.find(item => item.shortcut.toLowerCase() === event.key.toLowerCase()); if (topic) { currentTopic = topic.key; newRound(); } }
     if (view === 'menu') { const keys = { p:'topics', t:'themes', r:'records', h:'help' }; if (keys[event.key.toLowerCase()]) action(keys[event.key.toLowerCase()]); }
   });
-  if (profile.name) showMenu(); else { setView('player'); $('#player-name').focus(); }
+  if (profile.name) showMenu(); else { setView('player'); }
 })();
