@@ -286,6 +286,14 @@ The project relies heavily on local assets:
 
 That asset structure is what gives the game its personality. The source code handles the logic, but the folders of images and fonts make it feel like a themed desktop game instead of a plain programming exercise.
 
+## Exported video clips
+
+Numbered image sequences are also available as H.264 MP4 clips at 30 fps in [`Videos/`](Videos/README.md). The exports have no audio. Corrupt source frames are skipped; the John Wick export contains only the Dog frames present in this checkout.
+
+- [Marvel - The Snap](<Videos/Marvel/Marvel - The Snap.mp4>)
+- [Harry Potter - Voldemort](<Videos/Harry Potter/Harry Potter - Voldemort.mp4>)
+- [John Wick - Dog (partial)](<Videos/John Wick/John Wick - Dog (partial).mp4>)
+
 ## What Makes This Project Stand Out
 
 The project stands out because it takes a simple word guessing game and wraps it in a larger game loop. It has player identity, progression, unlockables, categories, timed scoring, and visual themes. Those systems make the game feel more personal and replayable.
