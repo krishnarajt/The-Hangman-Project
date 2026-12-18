@@ -1,4 +1,6 @@
 #include "include/Header.h"
+#define NOMINMAX
+#include <windows.h>
 //Declaring Structure for the player File
 struct Player_Info
 {
@@ -3747,6 +3749,21 @@ public:
 
 int main()
 {
+	// All game assets are addressed relative to the project folder. Make that
+	// folder the working directory even when the executable is launched elsewhere.
+	wchar_t executablePath[MAX_PATH];
+	DWORD executablePathLength = GetModuleFileNameW(nullptr, executablePath, MAX_PATH);
+	if (executablePathLength > 0 && executablePathLength < MAX_PATH)
+	{
+		std::wstring executableDirectory(executablePath, executablePathLength);
+		size_t lastSeparator = executableDirectory.find_last_of(L"\\/");
+		if (lastSeparator != std::wstring::npos)
+		{
+			executableDirectory.resize(lastSeparator);
+			SetCurrentDirectoryW(executableDirectory.c_str());
+		}
+	}
+
 	int Quit = 0;
 	int a, b, c, d, e, f, g, h, Skip_Menu = 0;
 
