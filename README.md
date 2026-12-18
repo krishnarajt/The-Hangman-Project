@@ -16,15 +16,15 @@ HangMan is a Windows desktop word guessing game written in C++ and SFML 2.6.2. I
 
 ## Run the game
 
-Download or build the executable and keep it beside the runtime DLLs and project asset folders. Run `HangMan-fixed.exe` from the project root. The fixed build sets its working directory to the executable's folder, so `Resources/`, `Themes/`, and `Player_Info.dat` resolve correctly even when launched from another directory.
+Download or build the executable and keep it beside the runtime DLLs and project asset folders. Run `Releases/HangMan-marvel-fix.exe`. The release folder is self-contained with the game executable, SFML runtime DLLs, and `Resources/`, `Themes/`, and `Text File Sources/`. The executable sets its working directory to its own folder, so assets and word lists load when launched from any directory. It creates `Player_Info.dat` beside the executable on first run.
 
-The game uses SFML 2.x. The bundled makefile targets MinGW, but the libraries in `lib/SFML` are not compatible with the MinGW compiler available on all systems. The provided Windows executable was built with Visual Studio 2022 (x64), MSVC, and SFML 2.6.2. SFML 3 is not source compatible with this project.
+The game uses SFML 2.x. The bundled makefile targets MinGW, but the libraries in `lib/SFML` are not compatible with the MinGW compiler available on all systems. The latest release executable (`HangMan-marvel-fix.exe`) was built with Visual Studio 2022 (x64), MSVC, and SFML 2.6.2. SFML 3 is not source compatible with this project.
 
 ### Build with Visual Studio (MSVC)
 
 Install Visual Studio 2022 with the **Desktop development with C++** workload and provide SFML 2.6.x headers, libraries, and runtime DLLs for x64. From a Visual Studio Developer Command Prompt, compile `Source.cpp` and link the SFML graphics, window, system, audio, and network libraries. Keep the SFML runtime DLLs beside the executable.
 
-The build used for `HangMan-fixed.exe` linked these libraries:
+The latest release build linked these libraries:
 
 ```text
 sfml-graphics.lib sfml-window.lib sfml-system.lib
@@ -41,9 +41,9 @@ cl /EHsc /std:c++14 /I"C:\path\to\SFML\include" Source.cpp /link /LIBPATH:"C:\pa
 
 ### Runtime files
 
-The executable needs the `Resources/` and `Themes/` folders, `Player_Info.dat`, and its SFML runtime DLLs. Player records and progress are stored in `Player_Info.dat` in the project folder.
+The executable needs the `Resources/`, `Themes/`, and `Text File Sources/` folders, `Player_Info.dat`, and its SFML runtime DLLs. The text files contain the word lists; without them, there are no words to guess. Player records and progress are stored in `Player_Info.dat` beside the executable.
 
-The theme animations use sequences of still images, not video files. Classic advances through numbered hangman drawings; Marvel and Harry Potter use numbered JPG frames. The John Wick assets are incomplete in this checkout: only Null.jpg and Dog frames 84-99 are present, but the source also requests Wife, Him, and other Dog frames. Those missing files can cause SFML to report "Unable to open file" for that theme.
+The theme animations use sequences of still images, not video files. The Marvel opening image uses an existing Space Stone frame, and corrupt JPEG frames are skipped. Scene frames advance at about 30 frames per second and stop when the sequence ends, so the game does not request frames past the files present on disk. Classic advances through numbered hangman drawings; Marvel and Harry Potter use numbered JPG frames. The John Wick assets are incomplete in this checkout: only Null.jpg and Dog frames 84-99 are present, but the source also requests Wife, Him, and other Dog frames. Those missing files can cause SFML to report "Unable to open file" for that theme.
 
 The game follows the familiar Hangman rule: it chooses a hidden word, the player guesses one letter at a time, correct letters are revealed, and wrong guesses cost lives.
 
@@ -293,4 +293,3 @@ The project stands out because it takes a simple word guessing game and wraps it
 It is also a good example of how beginner-to-intermediate C++ concepts can combine into something visible and interactive. File handling saves the player. Strings power the guessing logic. Classes divide the screens. SFML turns everything into windows, images, text, and keyboard input.
 
 In short, HangMan is not just a Hangman clone. It is a small C++ game project that uses Hangman as the foundation, then builds a themed, image-rich experience around it.
-

@@ -1594,30 +1594,26 @@ public:
 	//Fumction to check whether the player's name is already in the file.
 	int check()
 	{
-		ifstream fin;
-		fin.open("Player_info.dat", ios::binary);
-
-		while (!fin.eof())
+		found = 0;
+		ifstream fin("Player_Info.dat", ios::binary);
+		if (!fin.is_open())
 		{
-			fin.read((char *)&Cur_Player_Info_Obj, sizeofobj);		//write hte player name to Cur_Player_Info_Obj
-			if (Cur_Player_Info_Obj.Player_Name == Cur_Player_Name) //If that name is the name that the player entered, found is 1 and function stops.
+			Cur_Player_Loc = 0;
+			return 0;
+		}
+
+		Cur_Player_Loc = 0;
+		while (fin.read((char *)&Cur_Player_Info_Obj, sizeofobj))
+		{
+			if (Cur_Player_Info_Obj.Player_Name == Cur_Player_Name)
 			{
 				found = 1;
 				break;
 			}
-			else
-			{
-				found = 0;
-				Cur_Player_Loc++;
-			}
+			++Cur_Player_Loc;
 		}
 		fin.close();
-		if (found == 1)
-		{
-			return 1;
-		}
-		else
-			return 0;
+		return found ? 1 : 0;
 	} //if found is 1 then we update else it's a new player and so we write a new record.
 
 	int Main()
@@ -1667,6 +1663,40 @@ class Video_and_Image_Files : public General
 public:
 	string filename;
 	int val = 1;
+	sf::Clock Video_Frame_Clock;
+	void Load_Video_Frame()
+	{
+		// The themed clips are image sequences. Advance at about 30 FPS and
+		// stop at the last available frame instead of asking SFML for files
+		// beyond the end of a sequence.
+		if (Video_Frame_Clock.getElapsedTime() < sf::milliseconds(33))
+			return;
+
+		ifstream frameFile(filename.c_str(), ios::binary);
+		if (!frameFile.good())
+		{
+			val = 500;
+			return;
+		}
+		unsigned char jpegSignature[3] = {};
+		frameFile.read(reinterpret_cast<char *>(jpegSignature), sizeof(jpegSignature));
+		if (frameFile.gcount() != sizeof(jpegSignature) || jpegSignature[0] != 0xFF || jpegSignature[1] != 0xD8 || jpegSignature[2] != 0xFF)
+		{
+			++val;
+			Video_Frame_Clock.restart();
+			return;
+		}
+
+		if (!Video_Texture.loadFromFile(filename))
+		{
+			++val;
+			Video_Frame_Clock.restart();
+			return;
+		}
+		Video_Image.setTexture(Video_Texture);
+		++val;
+		Video_Frame_Clock.restart();
+	}
 	//JOHN WICK
 	//to display before the player makes any mistake
 	void Play_Video_Theme_1_Scene_Null()
@@ -1682,27 +1712,21 @@ public:
 		filename = "Themes/John Wick/Wife/Wife (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_1_Scene_2()
 	{
 		filename = "Themes/John Wick/Dog/Dog (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_1_Scene_3()
 	{
 		filename = "Themes/John Wick/Him/Him (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	//to display after the player wins the game
 	void Play_Video_Theme_1_Scene_Win()
@@ -1710,9 +1734,7 @@ public:
 		filename = "Themes/John Wick/Dog/Dog (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 
 	//classic Hangman
@@ -1799,79 +1821,63 @@ public:
 		filename = "Themes/Harry Potter/Lily/Lily (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_2()
 	{
 		filename = "Themes/Harry Potter/Hedwig/Hedwig (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_4()
 	{
 		filename = "Themes/Harry Potter/Dumbledore/Dumbledore (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_5()
 	{
 		filename = "Themes/Harry Potter/Dobby/Dobby (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_6()
 	{
 		filename = "Themes/Harry Potter/Sirius/Sirius (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_7()
 	{
 		filename = "Themes/Harry Potter/Snape/Snape (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_3()
 	{
 		filename = "Themes/Harry Potter/Cedric/Cedric (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_3_Scene_Win()
 	{
 		filename = "Themes/Harry Potter/Voldemort/Voldemort (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 
 	//Marvel
 	//to display before the player makes any mistake
 	void Show_Image_Theme_4_Pic_Null()
 	{
-		filename = "Themes/Marvel/Null.png";
+		filename = "Themes/Marvel/Space Stone/Space_Stone (1).jpg";
 		const char *cstr = filename.c_str();
 		Video_Texture.loadFromFile(cstr);
 		Video_Image.setTexture(Video_Texture);
@@ -1882,81 +1888,63 @@ public:
 		filename = "Themes/Marvel/Space Stone/Space_Stone (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_2()
 	{
 		filename = "Themes/Marvel/Loki/Loki (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_3()
 	{
 		filename = "Themes/Marvel/Soul Stone/Soul_Stone (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_4()
 	{
 		filename = "Themes/Marvel/Reality Stone/Reality_Stone (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_5()
 	{
 		filename = "Themes/Marvel/Stabbing Tony/Stabbing_Tony (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_6()
 	{
 		filename = "Themes/Marvel/Time Stone/Time_Stone (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_7()
 	{
 		filename = "Themes/Marvel/Mind Stone/Mind_Stone (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_8()
 	{
 		filename = "Themes/Marvel/The Snap/The_Snap (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Play_Video_Theme_4_Scene_Win()
 	{
 		filename = "Themes/Marvel/Tony Snap/Tony_Snap (" + to_string(val);
 		filename += ").jpg";
 		const char *cstr = filename.c_str();
-		Video_Texture.loadFromFile(cstr);
-		Video_Image.setTexture(Video_Texture);
-		val++;
+		Load_Video_Frame();
 	}
 	void Show_People_Pic(string name)
 	{
@@ -2459,6 +2447,8 @@ public:
 		string filename_Text = "Text File Sources/";
 		filename_Text += topic + ".txt";
 		fin.open(filename_Text);
+		if (!fin.is_open())
+			return "HANGMAN";
 		srand((unsigned)(time(0)));
 		a = (rand() % 20) + 1;
 		for (int i = 0; i < a; i++)
@@ -2466,6 +2456,8 @@ public:
 			fin >> str;
 		}
 		fin.close();
+		if (str.empty())
+			return "HANGMAN";
 		int len = str.length();
 		//since the ' >> ' operator cant take words after space and a return key, there is a hyphen for each space in the word or Quote
 		for (int i = 0; i < len; i++)
